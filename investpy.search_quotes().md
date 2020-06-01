@@ -1,10 +1,10 @@
 ### Along this Wiki page the usage of investpy's search engine will be explained!
 
-`investpy.search()` function was created due to the necessity of supporting the retrieval of all the products available in Investing.com since the listings do not provide the complete data.
+`investpy.search_quotes()` function was created due to the necessity of supporting the retrieval of all the products available in Investing.com since the listings do not provide the complete data.
 
 So as to contextualize, investpy's static data is the one indexed in Investing.com listings, but as reported by some users, those listings are not complete as Investing.com provides a lot more information that the one that appears in the listings. So on, static data contains a lot of financial products data, whose usage and retrieval is implemented in the main investpy modules as it follows: `stocks`, `funds`, `etfs`, `indices`, `currency_crosses`, `cryptos`, `commodities`, `bonds` and `certificates`.
 
-Then `investpy.search()` function was developed so as to provide access to all the Investing.com data. Also, this function allows the user to search for multiple product types at once, since the search engine is just based on the input text.
+Then `investpy.search_quotes()` function was developed so as to provide access to all the Investing.com data. Also, this function allows the user to search for multiple product types at once, since the search engine is just based on the input text.
 
 ---
 
@@ -12,15 +12,15 @@ Then `investpy.search()` function was developed so as to provide access to all t
 
 Now some `investpy.search()` samples will be presented so as to explain its usage.
 
-`investpy.search(text, products=None, countries=None, n_results=None)`, as it can be seen, this function has 4 parameters, but just one of them is mandatory, the `text`, which means that the function will just work if this parameter is specified. The remaining parameters named: `products`, `countries` and `n_results`, filter the search results by product type, by country and set the number of search results to be returned, respectively.
+`investpy.search_quotes(text, products=None, countries=None, n_results=None)`, as it can be seen, this function has 4 parameters, but just one of them is mandatory, the `text`, which means that the function will just work if this parameter is specified. The remaining parameters named: `products`, `countries` and `n_results`, filter the search results by product type, by country and set the number of search results to be returned, respectively.
 
 A sample piece of code will be provided so as to present search engine usage:
 
 ```python
 import investpy
 
-search_results = investpy.search(text='apple', products=['stocks', 'bonds'],
-                                 countries=['united states'], n_results=5)
+search_results = investpy.search_quotes(text='apple', products=['stocks', 'bonds'],
+                                        countries=['united states'], n_results=5)
 ```
 
 Once the search results are obtained, their information can be easily checked printing the `SearchObj` class instances as it follows:
@@ -60,7 +60,7 @@ class SearchObj(object):
     """Class which contains each search result when searching data in Investing.
     
     This class contains the search results of the Investing.com search made with the function
-    call `investpy.search(text)` which returns a :obj:`list` of instances of this class
+    call `investpy.search_quotes(text)` which returns a :obj:`list` of instances of this class
     with the formatted retrieved information. Additionally, data can either be retrieved or not
     including both recent and historical data, which will be included in the `SearchObj.data` 
     attribute when calling either `SearchObj.retrieve_recent_data()` or 
